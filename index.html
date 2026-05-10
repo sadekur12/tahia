@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pookie Secret Gallery</title>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    linear-gradient(-45deg,
+    #ff9a9e,
+    #fad0c4,
+    #fbc2eb,
+    #a18cd1,
+    #84fab0,
+    #8fd3f4);
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* Animated Background */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+#loginPage{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+/* LOGIN BOX WITH PERSONAL PHOTO */
+
+.login-box{
+
+    width:100%;
+    max-width:450px;
+
+    background-image:
+
+    linear-gradient(
+    rgba(0,0,0,0.45),
+    rgba(0,0,0,0.45)
+    ),
+
+    url('myphoto.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    border-radius:35px;
+
+    padding:40px;
+
+    text-align:center;
+
+    color:white;
+
+    backdrop-filter:blur(12px);
+
+    border:2px solid rgba(255,255,255,0.2);
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+
+    overflow:hidden;
+}
+
+.emoji{
+    font-size:70px;
+    margin-bottom:15px;
+    animation:float 2s infinite ease-in-out;
+}
+
+/* Floating Emoji */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.login-box h1{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.login-box p{
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:18px;
+
+    outline:none;
+
+    font-size:16px;
+
+    margin-bottom:18px;
+}
+
+button{
+
+    padding:16px 45px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(45deg,
+    #ff4d6d,
+    #ff758c,
+    #ff9a9e);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+.wrong{
+    margin-top:12px;
+    color:white;
+}
+
+/* =========================
+   GALLERY PAGE
+========================= */
+
+#galleryPage{
+    display:none;
+    padding:25px;
+}
+
+/* Header */
+
+.header{
+    text-align:center;
+    color:white;
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:20px;
+}
+
+/* Gallery Grid */
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+}
+
+/* Card */
+
+.card{
+
+    background:rgba(255,255,255,0.16);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+    border:2px solid rgba(255,255,255,0.15);
+}
+
+.card:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.03)
+    rotate(1deg);
+}
+
+/* Card Media */
+
+.card img,
+.card video{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+/* Card Text */
+
+.card-title{
+
+    padding:15px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+/* =========================
+   FULLSCREEN VIEWER
+========================= */
+
+.viewer{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.97);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    animation:fadeIn 0.3s ease;
+}
+
+/* Fade Animation */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* Fullscreen Image & Video */
+
+.viewer img,
+.viewer video{
+
+    max-width:95%;
+
+    max-height:95%;
+
+    object-fit:contain;
+
+    border-radius:20px;
+
+    animation:zoom 0.3s ease;
+}
+
+/* Zoom Animation */
+
+@keyframes zoom{
+
+    from{
+        transform:scale(0.7);
+    }
+
+    to{
+        transform:scale(1);
+    }
+}
+
+/* Close Button */
+
+.close{
+
+    position:absolute;
+
+    top:20px;
+
+    right:35px;
+
+    color:white;
+
+    font-size:55px;
+
+    cursor:pointer;
+
+    user-select:none;
+}
+
+/* Footer */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:40px;
+
+    color:white;
+
+    font-size:16px;
+
+    opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOGIN PAGE
+========================= -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<div class="emoji">🧸💖✨</div>
+
+<h1>Pookie Tahia</h1>
+
+<p> Only for TAHIA</p>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password-Bangladesh ar number(501)">
+
+<button onclick="unlockGallery()">
+click Mohish 🐂🐂
+</button>
+
+<div class="wrong" id="wrong"></div>
+
+</div>
+
+</div>
+
+<!-- =========================
+     GALLERY PAGE
+========================= -->
+
+<div id="galleryPage">
+
+<div class="header">
+
+<h1>🐂 Pookie Memories 🐂</h1>
+
+<p>
+TMR MOHISH TMR KACE RAKHO PLEASE 🥺
+</p>
+
+</div>
+
+<div class="gallery">
+
+<!-- PHOTO 1 -->
+
+<div class="card"
+onclick="openImage('photo6.jpg')">
+
+<img src="photo1.jpg">
+
+<div class="card-title">
+🌸 Photo 1
+</div>
+
+</div>
+
+<!-- PHOTO 2 -->
+
+<div class="card"
+onclick="openImage('photo5.jpg')">
+
+<img src="photo2.jpg">
+
+<div class="card-title">
+💖 Photo 2
+</div>
+
+</div>
+
+<!-- PHOTO 3 -->
+
+<div class="card"
+onclick="openImage('photo4.jpg')">
+
+<img src="photo3.jpg">
+
+<div class="card-title">
+🧸 Photo 3
+</div>
+
+</div>
+
+<!-- PHOTO 4 -->
+
+<div class="card"
+onclick="openImage('photo3.jpg')">
+
+<img src="photo4.jpg">
+
+<div class="card-title">
+✨ Photo 4
+</div>
+
+</div>
+
+<!-- PHOTO 5 -->
+
+<div class="card"
+onclick="openImage('photo2.jpg')">
+
+<img src="photo5.jpg">
+
+<div class="card-title">
+🌈 Photo 5
+</div>
+
+</div>
+
+<!-- PHOTO 6 -->
+
+<div class="card"
+onclick="openImage('photo1.jpg')">
+
+<img src="photo6.jpg">
+
+<div class="card-title">
+💫 Photo 6
+</div>
+
+</div>
+
+<!-- VIDEO 1 -->
+
+<div class="card"
+onclick="openVideo('video1.mp4')">
+
+<video muted>
+
+<source
+src="video1.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="card-title">
+🎬 Video 1
+</div>
+
+</div>
+
+<!-- VIDEO 2 -->
+
+<div class="card"
+onclick="openVideo('video2.mp4')">
+
+<video muted>
+
+<source
+src="video2.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="card-title">
+🎥 Video 2
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Made With 💖 For Pookie
+</div>
+
+</div>
+
+<!-- =========================
+     FULLSCREEN VIEWER
+========================= -->
+
+<div class="viewer" id="viewer">
+
+<div class="close"
+onclick="closeViewer()">
+×
+</div>
+
+<div id="viewerContent"></div>
+
+</div>
+
+<script>
+
+/* =========================
+   PASSWORD
+========================= */
+
+function unlockGallery(){
+
+    let password =
+    document.getElementById("password").value;
+
+    let correctPassword = "01859374501";
+
+    if(password === correctPassword){
+
+        document.getElementById(
+        "loginPage").style.display = "none";
+
+        document.getElementById(
+        "galleryPage").style.display = "block";
+    }
+
+    else{
+
+        document.getElementById(
+        "wrong").innerHTML =
+        "Wrong Password!";
+    }
+}
+
+/* =========================
+   OPEN IMAGE
+========================= */
+
+function openImage(src){
+
+    document.getElementById(
+    "viewer").style.display = "flex";
+
+    document.getElementById(
+    "viewerContent").innerHTML =
+
+    "<img src='"+src+"'>";
+}
+
+/* =========================
+   OPEN VIDEO
+========================= */
+
+function openVideo(src){
+
+    document.getElementById(
+    "viewer").style.display = "flex";
+
+    document.getElementById(
+    "viewerContent").innerHTML =
+
+    "<video controls autoplay controlsList='nodownload'>"+
+    "<source src='"+src+"' type='video/mp4'>"+
+    "</video>";
+}
+
+/* =========================
+   CLOSE VIEWER
+========================= */
+
+function closeViewer(){
+
+    document.getElementById(
+    "viewer").style.display = "none";
+
+    document.getElementById(
+    "viewerContent").innerHTML = "";
+}
+
+/* =========================
+   CLICK OUTSIDE CLOSE
+========================= */
+
+document.getElementById(
+"viewer").addEventListener(
+"click",
+
+function(e){
+
+    if(e.target.id === "viewer"){
+
+        closeViewer();
+    }
+});
+
+</script>
+
+</body>
+</html>
